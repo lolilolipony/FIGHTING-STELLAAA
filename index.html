@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Semangat Stella 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* Bintang gemerlap */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+}
+
+.slide {
+  display: none;
+  font-size: 24px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #fff;
+  color: #3a3a6a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik santai -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slide active">Hai Stella 🌙</div>
+
+<div class="slide">
+Hari ini mungkin terasa berat...
+tapi kamu udah sampai sejauh ini
+</div>
+
+<div class="slide">
+Semua usaha kamu,
+semua capek kamu,
+itu nyata dan berarti ✨
+</div>
+
+<div class="slide">
+Gak apa-apa kalau deg-degan
+itu tandanya kamu peduli
+</div>
+
+<div class="slide">
+Tarik napas pelan ya...
+kamu lebih kuat dari yang kamu kira 💖
+</div>
+
+<div class="slide">
+Kerjain satu-satu aja,
+pelan tapi pasti
+</div>
+
+<div class="slide">
+Aku percaya sama kamu, Stella
+beneran 💫
+</div>
+
+<div class="slide">
+Apapun hasilnya nanti,
+kamu tetap hebat
+</div>
+
+<div class="slide">
+Sekarang... pergi dan tunjukin kemampuan kamu 🚀
+</div>
+
+<div class="slide">
+Semangat UTBK ya, Stella 💕
+Aku selalu dukung kamu
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const music = document.getElementById("music");
+let started = false;
+
+// pindah slide
+function nextSlide() {
+  slides[current].classList.remove('active');
+  current++;
+
+  if (current >= slides.length) {
+    current = 0;
+  }
+
+  slides[current].classList.add('active');
+
+  startMusic();
+}
+
+// auto play saat interaksi pertama
+function startMusic() {
+  if (!started) {
+    music.play().catch(()=>{});
+    started = true;
+  }
+}
+
+// trigger kuat (HP friendly)
+document.body.addEventListener("click", nextSlide);
+document.body.addEventListener("touchstart", nextSlide);
+
+// bikin bintang random
+for (let i = 0; i < 80; i++) {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.animationDuration = (Math.random() * 3 + 1) + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
